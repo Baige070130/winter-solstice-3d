@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050814" />
   <title>冬至 · 夜至长，一阳生</title>
-  <meta name="description" content="一个由 HTML、Three.js 与 Python 共同点亮的冬至网页：3D 动态长夜、热汤圆、冬至倒计时，以及浏览器里的 Python 小实验。" />
+  <meta name="description" content="一个由 HTML、Three.js 与内嵌 Python 共同点亮的冬至网页：3D 动态长夜、热汤圆、冬至倒计时，以及直接在浏览器里运行的 Python 小实验。" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./css/style.css" />
   <script>document.documentElement.classList.add('js');</script>
@@ -156,33 +156,33 @@
             <p class="eyebrow">PYTHON × HTML</p>
             <h2>用 Python 算一算冬至</h2>
           </div>
-          <p class="section-note">节气数据由 Python 生成，下面这段 Python 也可以直接在浏览器里运行。</p>
+          <p class="section-note">下面这段 Python 就内嵌在本页 HTML 中，由浏览器直接解释执行，不需要额外启动 Python 服务。</p>
         </div>
         <div class="python-grid">
           <div class="code-box">
             <div class="code-bar">
               <span class="code-dots"><i></i><i></i><i></i></span>
-              <span>py/demo.py</span>
+              <span>index.html · 内嵌 Python</span>
               <span class="code-tag">Python</span>
             </div>
-            <pre class="code"><code id="py-code">正在读取 py/demo.py…</code></pre>
+            <pre class="code"><code id="py-code">正在读取页面内嵌的 Python…</code></pre>
           </div>
           <div class="terminal-wrap">
             <div class="terminal">
               <div class="terminal-bar">
                 <span class="code-dots"><i></i><i></i><i></i></span>
-                <span>terminal · 冬至小实验</span>
+                <span>terminal · 内嵌 Python 小实验</span>
               </div>
-              <pre class="terminal-output" id="py-output">点击“运行 Python”，让这段代码在浏览器里算一算下一个冬至。</pre>
+              <pre class="terminal-output" id="py-output">点击“运行 Python”，让这段内嵌在 HTML 里的代码在浏览器里算一算下一个冬至。</pre>
             </div>
             <div class="python-actions">
               <button class="btn btn-primary btn-compact" id="run-python" type="button">
                 <span class="play-mark" aria-hidden="true">▶</span>
                 在浏览器运行 Python
               </button>
-              <span class="python-hint">本地 CPython 启动：<code>python app.py</code></span>
+              <span class="python-hint">Python 源码直接内嵌于本页 HTML</span>
             </div>
-            <p class="python-note">页面内的 Python 由 Skulpt 解释器执行；本地 `app.py` 还提供 <code>/api/solstice</code> 与 <code>/api/blessing</code>。静态部署到 GitHub Pages 时，数据与 3D 效果照常工作。</p>
+            <p class="python-note">本页无需后端：Python 代码写在 <code>index.html</code> 内的 <code>&lt;script type="text/python"&gt;</code> 块中，由随站点分发的 Skulpt 解释器在浏览器内运行。直接打开 GitHub Pages 地址即可使用。</p>
           </div>
         </div>
       </div>
@@ -198,6 +198,53 @@
   <noscript>
     <div class="noscript">请启用 JavaScript 以观看 3D 长夜；页面文字内容仍可正常阅读。</div>
   </noscript>
+
+  <script type="text/python" id="embedded-python">
+#!/usr/bin/env python3
+"""冬至倒计时 · 内嵌在本 HTML 中的 Python，由浏览器里的 Skulpt 执行。
+
+页面运行时会动态替换 TODAY、TARGET、TARGET_HHMM 三行，
+让这段 Python 始终计算当天的北京日期和下一个冬至时刻。
+"""
+
+
+def is_leap(year):
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+
+def day_number(year, month, day):
+    month_days = [
+        31,
+        28 + (1 if is_leap(year) else 0),
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
+    ]
+    total = 0
+    for index in range(month - 1):
+        total += month_days[index]
+    return total + day
+
+
+TODAY = (2026, 12, 23)
+TARGET = (2027, 12, 22)
+TARGET_HHMM = "10:42"
+
+days = (365 if not is_leap(TODAY[0]) else 366) - day_number(*TODAY) + day_number(*TARGET)
+for year in range(TODAY[0] + 1, TARGET[0]):
+    days += 365 + (1 if is_leap(year) else 0)
+
+print("下一个冬至：%d-%02d-%02d %s（北京时间）" % (TARGET[0], TARGET[1], TARGET[2], TARGET_HHMM))
+print("距离下一个冬至还有 %d 天" % days)
+print("长夜将尽，一阳初生。")
+</script>
 
   <script src="./js/data.js"></script>
   <script defer src="./js/ui.js"></script>

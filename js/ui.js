@@ -159,18 +159,7 @@
   let basePythonSource = '';
   let skulptLoading = null;
 
-  const fallbackPython = `def is_leap(year):
-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
-
-TODAY = (2026, 12, 23)
-TARGET = (2027, 12, 22)
-TARGET_HHMM = "10:42"
-
-days = 364
-print("下一个冬至：2027-12-22 10:42（北京时间）")
-print("距离下一个冬至还有 %d 天" % days)
-print("长夜将尽，一阳初生。")
-`;
+  const fallbackPython = 'print("内嵌 Python 代码未找到")';
 
   function makePythonSource(next) {
     const today = beijingParts(new Date());
@@ -190,14 +179,9 @@ print("长夜将尽，一阳初生。")
     codeEl.textContent = source;
   }
 
-  async function loadPythonFile() {
-    try {
-      const response = await fetch('./py/demo.py', { cache: 'no-cache' });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      basePythonSource = await response.text();
-    } catch (error) {
-      basePythonSource = fallbackPython;
-    }
+  function loadEmbeddedPython() {
+    const embedded = document.getElementById('embedded-python');
+    basePythonSource = embedded ? embedded.textContent.trim() + '\n' : fallbackPython;
     renderPythonSource();
   }
 
@@ -273,8 +257,8 @@ print("长夜将尽，一阳初生。")
       outEl.classList.remove('is-running');
       outEl.classList.add('is-error');
       outEl.textContent =
-        'Python 运行失败：' + (error && error.message ? error.message : String(error)) +
-        '\n\n你仍然可以在本地终端运行：python py/demo.py';
+        '内嵌 Python 运行失败：' + (error && error.message ? error.message : String(error)) +
+        '\n\n请确认 index.html 中的内嵌 Python 代码完整后重试。';
     } finally {
       runBtn.disabled = false;
       runBtn.innerHTML = originalHtml;
@@ -282,7 +266,7 @@ print("长夜将尽，一阳初生。")
   }
 
   if (runBtn) runBtn.addEventListener('click', runPython);
-  loadPythonFile();
+  loadEmbeddedPython();
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
 
