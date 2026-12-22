@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050814" />
+  <title>冬至 · 夜至长，一阳生</title>
+  <meta name="description" content="一个由 HTML、Three.js 与 Python 共同点亮的冬至网页：3D 动态长夜、热汤圆、冬至倒计时，以及浏览器里的 Python 小实验。" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="loader" aria-hidden="true">
+    <div class="loader-mark">冬</div>
+    <p>正在点亮长夜…</p>
+  </div>
+
+  <div class="fallback-bg" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="veil" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#hero" aria-label="回到冬至首页">
+      <span class="brand-seal">冬</span>
+      <span class="brand-text">至 <em>DŌNGZHÌ</em></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#night">长夜</a>
+      <a href="#traditions">人间</a>
+      <a href="#python">Python</a>
+    </nav>
+    <button class="dawn-toggle" id="dawn-toggle" type="button" aria-pressed="false">
+      <span class="toggle-dot" aria-hidden="true"></span>
+      <span class="btn-label">点亮一阳</span>
+    </button>
+  </header>
+
+  <main class="content">
+    <section class="hero" id="hero">
+      <div class="hero-orbit" id="drag-zone" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-kicker"><span>二十四节气 · 第二十二</span><i></i><span>WINTER SOLSTICE</span></p>
+        <div class="title-wrap">
+          <h1 class="hero-title">冬至</h1>
+          <span class="seal" aria-hidden="true">一陽生</span>
+        </div>
+        <p class="hero-sub">夜至长 · 一阳生</p>
+        <p class="lede">最长的夜，适合围炉吃一碗热汤圆，也适合安静地等太阳回来。从今夜起，白天会一点点变长。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="dawn-toggle-hero" type="button">
+            <span class="btn-orb" aria-hidden="true"></span>
+            <span class="btn-label">点亮一阳</span>
+          </button>
+          <a class="btn btn-ghost" href="#night">看看长夜档案 <span aria-hidden="true">↘</span></a>
+        </div>
+        <p class="hero-hint"><span class="mouse-mark" aria-hidden="true"></span> 拖动画面，和长夜打个照面</p>
+      </div>
+
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">此刻的冬至</span>
+          <strong id="current-solstice">2026 冬至 · 12月22日 04:50</strong>
+        </div>
+        <div class="meta-item meta-next">
+          <span class="meta-label">下一个冬至</span>
+          <strong id="next-solstice-short">正在计算…</strong>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span>SCROLL</div>
+    </section>
+
+    <section class="section" id="night">
+      <div class="panel glass reveal">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">THE LONGEST NIGHT</p>
+            <h2>长夜档案</h2>
+          </div>
+          <p class="section-note">太阳走到最南，也把归途留给明天。</p>
+        </div>
+        <div class="night-grid">
+          <div class="countdown-wrap">
+            <p class="countdown-title">距离下一个冬至</p>
+            <div class="countdown" id="countdown" role="timer" aria-live="polite">
+              <div class="time-cell"><span class="time-num" id="cd-days">000</span><span class="time-label">天</span></div>
+              <div class="time-cell"><span class="time-num" id="cd-hours">00</span><span class="time-label">时</span></div>
+              <div class="time-cell"><span class="time-num" id="cd-minutes">00</span><span class="time-label">分</span></div>
+              <div class="time-cell"><span class="time-num" id="cd-seconds">00</span><span class="time-label">秒</span></div>
+            </div>
+            <p class="countdown-date" id="next-solstice-long">正在计算下一个冬至…</p>
+            <p class="countdown-note">北京时间（UTC+8） · 天文时刻</p>
+          </div>
+          <div class="night-copy">
+            <p class="night-lead">冬至，北半球白昼最短、黑夜最长的一天。</p>
+            <p>这一天，太阳直射南回归线。过了冬至，太阳直射点开始向北移动，北半球的白天便一天天长起来。古人说“冬至一阳生”，说的就是这漫长夜色里，光已经悄悄回头。</p>
+            <div class="chips">
+              <span class="chip">太阳直射南回归线</span>
+              <span class="chip">北半球白昼最短</span>
+              <span class="chip">数九从此开始</span>
+            </div>
+          </div>
+        </div>
+        <div class="hou">
+          <div class="hou-item"><span>一候</span><strong>蚯蚓结</strong></div>
+          <div class="hou-item"><span>二候</span><strong>麋角解</strong></div>
+          <div class="hou-item"><span>三候</span><strong>水泉动</strong></div>
+          <p>冬至三候，万物在极寒里悄悄转向。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="traditions">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">WINTER SOLSTICE IN EVERYDAY LIFE</p>
+          <h2>冬至人间</h2>
+        </div>
+        <p class="section-note">热汤、灯光、家人，是冬天最朴素的魔法。</p>
+      </div>
+      <div class="cards">
+        <article class="card glass reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 31c2-13 10-21 21-21s19 8 21 21c-7-3-13-2-21 3-8-5-14-6-21-3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 34c5-2 9-1 14 3 5-4 9-5 14-3M22 40c3-1 6 0 9 2 3-2 6-3 9-2M28 48h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <p class="card-index">01 / 北</p>
+          <h3>饺子</h3>
+          <p>“冬至不端饺子碗，冻掉耳朵没人管。”北方人的冬至，从一盘热气腾腾的饺子开始。</p>
+        </article>
+        <article class="card glass reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="39" cy="23" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="44" cy="42" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 51c8 5 24 7 42 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M22 51c4-2 8-2 12 0M39 51c4-2 8-2 12 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <p class="card-index">02 / 南</p>
+          <h3>汤圆</h3>
+          <p>一碗汤圆，圆圆暖暖。南方人的冬至，把团圆煮进甜汤里，也把来年的圆满含在嘴里。</p>
+        </article>
+        <article class="card glass reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="13" width="38" height="38" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M22 22h20v20H22zM32 22v20M22 32h20" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="27" cy="27" r="1.6" fill="currentColor"/><circle cx="37" cy="27" r="1.6" fill="currentColor"/><circle cx="27" cy="37" r="1.6" fill="currentColor"/></svg>
+          </div>
+          <p class="card-index">03 / 数九</p>
+          <h3>九九消寒</h3>
+          <p>从冬至起画一张九九消寒图，一日一笔。等八十一笔落满，春风也就到了。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="python">
+      <div class="panel glass reveal python-panel">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PYTHON × HTML</p>
+            <h2>用 Python 算一算冬至</h2>
+          </div>
+          <p class="section-note">节气数据由 Python 生成，下面这段 Python 也可以直接在浏览器里运行。</p>
+        </div>
+        <div class="python-grid">
+          <div class="code-box">
+            <div class="code-bar">
+              <span class="code-dots"><i></i><i></i><i></i></span>
+              <span>py/demo.py</span>
+              <span class="code-tag">Python</span>
+            </div>
+            <pre class="code"><code id="py-code">正在读取 py/demo.py…</code></pre>
+          </div>
+          <div class="terminal-wrap">
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span class="code-dots"><i></i><i></i><i></i></span>
+                <span>terminal · 冬至小实验</span>
+              </div>
+              <pre class="terminal-output" id="py-output">点击“运行 Python”，让这段代码在浏览器里算一算下一个冬至。</pre>
+            </div>
+            <div class="python-actions">
+              <button class="btn btn-primary btn-compact" id="run-python" type="button">
+                <span class="play-mark" aria-hidden="true">▶</span>
+                在浏览器运行 Python
+              </button>
+              <span class="python-hint">本地 CPython 启动：<code>python app.py</code></span>
+            </div>
+            <p class="python-note">页面内的 Python 由 Skulpt 解释器执行；本地 `app.py` 还提供 <code>/api/solstice</code> 与 <code>/api/blessing</code>。静态部署到 GitHub Pages 时，数据与 3D 效果照常工作。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-quote">“冬至大如年，人间小团圆。”</p>
+      <p class="footer-sub">愿你有一碗热汤暖胃，有一盏灯火照路。</p>
+      <p class="footer-tech">HTML · CSS · Three.js · Python <span>·</span> 冬至 · 2026</p>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="noscript">请启用 JavaScript 以观看 3D 长夜；页面文字内容仍可正常阅读。</div>
+  </noscript>
+
+  <script src="./js/data.js"></script>
+  <script defer src="./js/ui.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

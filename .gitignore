@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+test-*.png
+server-test*.log
+.DS_Store
