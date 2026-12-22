@@ -1,5 +1,5 @@
-/* 冬至 · UI 层：倒计时、昼夜按钮、滚动显现、浏览器内 Python。
-   这一层不依赖 Three.js；即使 3D 初始化失败，页面文字与 Python 小实验仍然可用。 */
+/* 冬至 · UI 层：倒计时、昼夜按钮、滚动显现、冬至关心语。
+   这一层不依赖 Three.js；即使 3D 初始化失败，页面文字内容仍然可用。 */
 (function () {
   'use strict';
 
@@ -124,7 +124,6 @@
   const featured = getFeatured(new Date());
   if (elCurrent) elCurrent.textContent = featured.label;
 
-  let lastPythonSignature = '';
   function updateCountdown() {
     const now = new Date();
     const next = findNext(now.getTime());
@@ -145,130 +144,36 @@
     if (elNextShort) elNextShort.textContent = next.label;
     if (elNextLong) elNextLong.textContent = `下一个冬至：${next.label}（北京时间）`;
 
-    const signature = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}|${next.timestampMs}`;
-    if (signature !== lastPythonSignature) {
-      lastPythonSignature = signature;
-      renderPythonSource(next);
-    }
   }
 
-  /* ---------- Python 小实验 ---------- */
-  const runBtn = $('run-python');
-  const outEl = $('py-output');
-  const codeEl = $('py-code');
-  let basePythonSource = '';
-  let skulptLoading = null;
-
-  const fallbackPython = 'print("内嵌 Python 代码未找到")';
-
-  function makePythonSource(next) {
-    const today = beijingParts(new Date());
-    const targetDate = next && next.date ? next.date : new Date();
-    const target = beijingParts(targetDate);
-    const base = basePythonSource || fallbackPython;
-    return base
-      .replace(/^TODAY = .*$/m, `TODAY = (${Number(today.year)}, ${Number(today.month)}, ${Number(today.day)})`)
-      .replace(/^TARGET = .*$/m, `TARGET = (${Number(target.year)}, ${Number(target.month)}, ${Number(target.day)})`)
-      .replace(/^TARGET_HHMM = .*$/m, `TARGET_HHMM = "${target.hour}:${target.minute}"`);
-  }
-
-  function renderPythonSource(next) {
-    if (!codeEl) return;
-    const nextEntry = next || findNext(Date.now());
-    const source = makePythonSource(nextEntry);
-    codeEl.textContent = source;
-  }
-
-  function loadEmbeddedPython() {
-    const embedded = document.getElementById('embedded-python');
-    basePythonSource = embedded ? embedded.textContent.trim() + '\n' : fallbackPython;
-    renderPythonSource();
-  }
-
-  function loadScriptOnce(src) {
-    return new Promise((resolve, reject) => {
-      const existing = Array.from(document.scripts).find((script) => script.src && script.src.endsWith(src.replace('./', '')));
-      if (existing && existing.dataset.loaded === 'true') {
-        resolve();
-        return;
-      }
-      if (existing) {
-        existing.addEventListener('load', () => resolve(), { once: true });
-        existing.addEventListener('error', () => reject(new Error('无法加载 ' + src)), { once: true });
-        return;
-      }
-      const script = document.createElement('script');
-      script.src = src;
-      script.async = false;
-      script.addEventListener('load', () => {
-        script.dataset.loaded = 'true';
-        resolve();
-      });
-      script.addEventListener('error', () => reject(new Error('无法加载 ' + src)), { once: true });
-      document.head.appendChild(script);
-    });
-  }
-
-  function ensureSkulpt() {
-    if (window.Sk && window.Sk.builtinFiles) return Promise.resolve();
-    if (skulptLoading) return skulptLoading;
-    skulptLoading = (async () => {
-      await loadScriptOnce('./vendor/skulpt.min.js');
-      await loadScriptOnce('./vendor/skulpt-stdlib.js');
-      if (!window.Sk) throw new Error('Skulpt 未初始化');
-    })();
-    return skulptLoading;
-  }
-
-  function builtinRead(filename) {
-    if (typeof Sk.builtinFiles === 'undefined' || typeof Sk.builtinFiles.files[filename] === 'undefined') {
-      throw new Error("File not found: '" + filename + "'");
-    }
-    return Sk.builtinFiles.files[filename];
-  }
-
-  async function runPython() {
-    if (!runBtn || !outEl) return;
-    const next = findNext(Date.now());
-    const source = makePythonSource(next);
-    runBtn.disabled = true;
-    const originalHtml = runBtn.innerHTML;
-    runBtn.innerHTML = '<span class="play-mark" aria-hidden="true">…</span> 正在运行 Python';
-    outEl.classList.remove('is-error');
-    outEl.classList.add('is-running');
-    outEl.textContent = '正在加载浏览器内的 Python 解释器（Skulpt）…';
-
-    try {
-      await ensureSkulpt();
-      let output = '';
-      Sk.configure({
-        output: (text) => {
-          output += text;
-        },
-        read: builtinRead,
-        __future__: Sk.python3,
-        execLimit: 8000,
-      });
-      outEl.textContent = 'Python 正在计算…';
-      Sk.importMainWithBody('<stdin>', false, source, false);
-      outEl.classList.remove('is-running');
-      outEl.textContent = (output || '（Python 没有输出）').trimEnd();
-    } catch (error) {
-      outEl.classList.remove('is-running');
-      outEl.classList.add('is-error');
-      outEl.textContent =
-        '内嵌 Python 运行失败：' + (error && error.message ? error.message : String(error)) +
-        '\n\n请确认 index.html 中的内嵌 Python 代码完整后重试。';
-    } finally {
-      runBtn.disabled = false;
-      runBtn.innerHTML = originalHtml;
-    }
-  }
-
-  if (runBtn) runBtn.addEventListener('click', runPython);
-  loadEmbeddedPython();
   updateCountdown();
   window.setInterval(updateCountdown, 1000);
+
+  /* ---------- 冬至关心语 ---------- */
+  const careQuotes = [
+    '最长的夜，把想说的话说给在乎的人听。冬至安康。',
+    '天冷了，记得添衣；夜长了，记得早点回家。',
+    '愿你有热汤暖胃，有灯火照路，也有人问你粥可温。',
+    '冬至大如年，人间小团圆。再忙，也别忘了给家里打个电话。',
+    '长夜终会过去。从明天起，光会一天比一天多一点。',
+    '吃一碗饺子或汤圆，把这一年的辛苦慢慢咽下，把来年的期盼轻轻包好。',
+    '愿你三冬暖，愿你春不寒；愿你天黑有灯，下雨有伞。',
+    '这一年你也辛苦了。今晚早点睡，把疲惫交给长夜，把希望留给明天。',
+    '不管你在北方还是南方，记得吃口热的。冬至快乐。'
+  ];
+  const careQuoteEl = $('care-quote');
+  const nextCareBtn = $('next-care');
+  let careIndex = 0;
+  if (careQuoteEl && nextCareBtn) {
+    nextCareBtn.addEventListener('click', () => {
+      careIndex = (careIndex + 1) % careQuotes.length;
+      careQuoteEl.classList.remove('is-switching');
+      void careQuoteEl.offsetWidth;
+      careQuoteEl.textContent = careQuotes[careIndex];
+      careQuoteEl.classList.add('is-switching');
+      nextCareBtn.blur();
+    });
+  }
 
   /* ---------- 昼夜切换 ---------- */
   const dawnButtons = Array.from(document.querySelectorAll('#dawn-toggle, #dawn-toggle-hero'));

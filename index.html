@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050814" />
   <title>冬至 · 夜至长，一阳生</title>
-  <meta name="description" content="一个由 HTML、Three.js 与内嵌 Python 共同点亮的冬至网页：3D 动态长夜、热汤圆、冬至倒计时，以及直接在浏览器里运行的 Python 小实验。" />
+  <meta name="description" content="一个由 Three.js 点亮的冬至网页：3D 动态长夜、热汤圆、冬至倒计时，以及冬至习俗与一句句温暖的关心。" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./css/style.css" />
   <script>document.documentElement.classList.add('js');</script>
@@ -30,8 +30,8 @@
     </a>
     <nav class="nav" aria-label="页面导航">
       <a href="#night">长夜</a>
-      <a href="#traditions">人间</a>
-      <a href="#python">Python</a>
+      <a href="#traditions">习俗</a>
+      <a href="#care">关心</a>
     </nav>
     <button class="dawn-toggle" id="dawn-toggle" type="button" aria-pressed="false">
       <span class="toggle-dot" aria-hidden="true"></span>
@@ -49,7 +49,7 @@
           <span class="seal" aria-hidden="true">一陽生</span>
         </div>
         <p class="hero-sub">夜至长 · 一阳生</p>
-        <p class="lede">最长的夜，适合围炉吃一碗热汤圆，也适合安静地等太阳回来。从今夜起，白天会一点点变长。</p>
+        <p class="lede">最长的夜，适合围炉吃一碗热汤圆，也适合安静地等太阳回来。从今夜起，白天会一点点变长。今晚记得吃点热的，也给想念的人发一句问候。</p>
         <div class="hero-actions">
           <button class="btn btn-primary" id="dawn-toggle-hero" type="button">
             <span class="btn-orb" aria-hidden="true"></span>
@@ -146,44 +146,62 @@
           <h3>九九消寒</h3>
           <p>从冬至起画一张九九消寒图，一日一笔。等八十一笔落满，春风也就到了。</p>
         </article>
+        <article class="card glass reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 50h40M18 50V32l14-11 14 11v18M25 50V38h14v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="50" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M50 9v3M50 24v3M41 18h3M56 18h3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <p class="card-index">04 / 贺冬</p>
+          <h3>祭祖贺冬</h3>
+          <p>冬至大如年。古时朝廷休假，民间祭祖、向长辈问安，称为“贺冬”。一家人围坐，便是最踏实的团圆。</p>
+        </article>
+        <article class="card glass reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 22h30v22a10 10 0 0 1-10 10H27a10 10 0 0 1-10-10V22Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 22c0-5 5-6 5-11M32 22c0-5 5-6 5-11M42 22c0-5 5-6 5-11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M17 17h30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <p class="card-index">05 / 酿</p>
+          <h3>冬酿与暖食</h3>
+          <p>苏州人冬至喝桂花冬酿酒，有些地方喝一碗羊肉汤、吃赤豆粥。酒暖身，汤暖胃，都是冬天里实在的安慰。</p>
+        </article>
+        <article class="card glass reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 13h16v18c0 7 5 10 12 12 6 2 7 8 2 11-8 4-24 1-28-7l-2-34Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 20h16M23 52c8 2 17 0 23-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <p class="card-index">06 / 履长</p>
+          <h3>赠鞋添福</h3>
+          <p>旧时冬至有“履长之贺”，晚辈给长辈送鞋袜，祝愿添福添寿。天冷了，也记得提醒牵挂的人添衣穿暖。</p>
+        </article>
       </div>
     </section>
 
-    <section class="section" id="python">
-      <div class="panel glass reveal python-panel">
+    <section class="section" id="care">
+      <div class="panel glass care-panel reveal">
         <div class="section-head">
           <div>
-            <p class="eyebrow">PYTHON × HTML</p>
-            <h2>用 Python 算一算冬至</h2>
+            <p class="eyebrow">A WARM NOTE FOR YOU</p>
+            <h2>冬至，把关心说出口</h2>
           </div>
-          <p class="section-note">下面这段 Python 就内嵌在本页 HTML 中，由浏览器直接解释执行，不需要额外启动 Python 服务。</p>
+          <p class="section-note">夜再长，也别忘了照顾自己；天再冷，也记得把关心说出口。</p>
         </div>
-        <div class="python-grid">
-          <div class="code-box">
-            <div class="code-bar">
-              <span class="code-dots"><i></i><i></i><i></i></span>
-              <span>index.html · 内嵌 Python</span>
-              <span class="code-tag">Python</span>
-            </div>
-            <pre class="code"><code id="py-code">正在读取页面内嵌的 Python…</code></pre>
-          </div>
-          <div class="terminal-wrap">
-            <div class="terminal">
-              <div class="terminal-bar">
-                <span class="code-dots"><i></i><i></i><i></i></span>
-                <span>terminal · 内嵌 Python 小实验</span>
-              </div>
-              <pre class="terminal-output" id="py-output">点击“运行 Python”，让这段内嵌在 HTML 里的代码在浏览器里算一算下一个冬至。</pre>
-            </div>
-            <div class="python-actions">
-              <button class="btn btn-primary btn-compact" id="run-python" type="button">
-                <span class="play-mark" aria-hidden="true">▶</span>
-                在浏览器运行 Python
-              </button>
-              <span class="python-hint">Python 源码直接内嵌于本页 HTML</span>
-            </div>
-            <p class="python-note">本页无需后端：Python 代码写在 <code>index.html</code> 内的 <code>&lt;script type="text/python"&gt;</code> 块中，由随站点分发的 Skulpt 解释器在浏览器内运行。直接打开 GitHub Pages 地址即可使用。</p>
-          </div>
+        <div class="care-feature">
+          <div class="care-quote-mark" aria-hidden="true">“</div>
+          <blockquote class="care-quote" id="care-quote" aria-live="polite">最长的夜，把想说的话说给在乎的人听。冬至安康。</blockquote>
+          <button class="btn btn-ghost btn-compact care-next" id="next-care" type="button">
+            <span aria-hidden="true">↻</span> 换一句关心
+          </button>
+        </div>
+        <div class="care-grid">
+          <article class="care-card glass"><p>天寒添衣，夜里早归。今晚别让自己着凉，也别让等你的人担心。</p></article>
+          <article class="care-card glass"><p>记得吃一碗热饺子或汤圆。胃里暖了，心里也会亮一点。</p></article>
+          <article class="care-card glass"><p>再忙也给家里打个电话：“冬至快乐，我挺好的。”一句话，就能让牵挂落地。</p></article>
+          <article class="care-card glass"><p>愿你三冬暖，愿你春不寒；愿你天黑有灯，下雨有伞，身边有人问冷暖。</p></article>
+          <article class="care-card glass"><p>这一年辛苦了。做得不够好的，交给长夜；还挂念着的，留给明天。</p></article>
+          <article class="care-card glass"><p>冬至过后，白天一天比一天长。慢一点也没关系，光正在回来的路上。</p></article>
+        </div>
+        <div class="care-foot">
+          <span class="chip">吃一碗热的</span>
+          <span class="chip">给家里打个电话</span>
+          <span class="chip">今晚早点睡</span>
+          <span class="chip">对自己说声辛苦了</span>
         </div>
       </div>
     </section>
@@ -191,60 +209,13 @@
     <footer class="footer">
       <p class="footer-quote">“冬至大如年，人间小团圆。”</p>
       <p class="footer-sub">愿你有一碗热汤暖胃，有一盏灯火照路。</p>
-      <p class="footer-tech">HTML · CSS · Three.js · Python <span>·</span> 冬至 · 2026</p>
+      <p class="footer-tech">HTML · CSS · Three.js <span>·</span> 冬至 · 2026</p>
     </footer>
   </main>
 
   <noscript>
     <div class="noscript">请启用 JavaScript 以观看 3D 长夜；页面文字内容仍可正常阅读。</div>
   </noscript>
-
-  <script type="text/python" id="embedded-python">
-#!/usr/bin/env python3
-"""冬至倒计时 · 内嵌在本 HTML 中的 Python，由浏览器里的 Skulpt 执行。
-
-页面运行时会动态替换 TODAY、TARGET、TARGET_HHMM 三行，
-让这段 Python 始终计算当天的北京日期和下一个冬至时刻。
-"""
-
-
-def is_leap(year):
-    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
-
-
-def day_number(year, month, day):
-    month_days = [
-        31,
-        28 + (1 if is_leap(year) else 0),
-        31,
-        30,
-        31,
-        30,
-        31,
-        31,
-        30,
-        31,
-        30,
-        31,
-    ]
-    total = 0
-    for index in range(month - 1):
-        total += month_days[index]
-    return total + day
-
-
-TODAY = (2026, 12, 23)
-TARGET = (2027, 12, 22)
-TARGET_HHMM = "10:42"
-
-days = (365 if not is_leap(TODAY[0]) else 366) - day_number(*TODAY) + day_number(*TARGET)
-for year in range(TODAY[0] + 1, TARGET[0]):
-    days += 365 + (1 if is_leap(year) else 0)
-
-print("下一个冬至：%d-%02d-%02d %s（北京时间）" % (TARGET[0], TARGET[1], TARGET[2], TARGET_HHMM))
-print("距离下一个冬至还有 %d 天" % days)
-print("长夜将尽，一阳初生。")
-</script>
 
   <script src="./js/data.js"></script>
   <script defer src="./js/ui.js"></script>

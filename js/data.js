@@ -1,6 +1,6 @@
 // 冬至时刻数据（预生成，供页面直接读取）。
 window.SOLSTICE_DATA = {
-  "generatedBy": "Python · precomputed",
+  "generatedBy": "precomputed",
   "generatedAt": "2026-12-23T00:15:12+08:00",
   "timezone": "Asia/Shanghai",
   "note": "2025-2027 为精确北京时间；其余年份为 Meeus 近似值，页面会标注“约”。",
