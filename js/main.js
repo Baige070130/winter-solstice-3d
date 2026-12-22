@@ -48,6 +48,9 @@ let starMat;
 let moonGroup;
 let moonMesh;
 let moonGlow;
+let moonHalo;
+let moonBaseY = 3.3;
+let moonBaseScale = 1;
 let sunGroup;
 let sunMesh;
 let sunGlow;
@@ -445,7 +448,7 @@ function buildMoonAndSun() {
   scene.add(moonGroup);
   moonMesh = new THREE.Mesh(
     new THREE.SphereGeometry(1.7, 48, 32),
-    new THREE.MeshBasicMaterial({ map: moonTexture, color: 0xfff3d6 })
+    new THREE.MeshBasicMaterial({ map: moonTexture, color: 0xfff3d6, transparent: true, opacity: 1 })
   );
   moonGroup.add(moonMesh);
   moonGlow = new THREE.Sprite(
@@ -465,7 +468,7 @@ function buildMoonAndSun() {
   moonGroup.add(moonGlow);
 
   // 第二圈更淡的月晕
-  const moonHalo = new THREE.Sprite(
+  moonHalo = new THREE.Sprite(
     new THREE.SpriteMaterial({
       map: makeGlowTexture(),
       color: 0x8baeea,
@@ -790,8 +793,10 @@ function layoutScene() {
   iceRing.position.x = bowlX;
   warmLight.position.set(bowlX + 0.1, 0.35, 2.5);
 
-  moonGroup.position.set(compact ? 4.5 : 5.8, compact ? 4.2 : 3.3, -22);
-  moonGroup.scale.setScalar(compact ? 0.64 : 1);
+  moonBaseY = compact ? 4.2 : 3.3;
+  moonBaseScale = compact ? 0.64 : 1;
+  moonGroup.position.set(compact ? 4.5 : 5.8, moonBaseY, -22);
+  moonGroup.scale.setScalar(moonBaseScale);
   sunGroup.position.set(compact ? -1.3 : -2.6, -1.8, -24.5);
 
   // 手机端太阳更小，避免贴边
@@ -886,9 +891,14 @@ function animate() {
   starMat.uniforms.uTime.value = state.time;
   starMat.uniforms.uOpacity.value = 0.95 - state.dawn * 0.48;
 
-  // 月亮与太阳
+  // 月亮与太阳：太阳升起时，月亮同步西沉并淡出
+  const moonFade = Math.max(0, 1 - state.dawn);
   moonMesh.rotation.y += dt * 0.03 * motion;
-  moonGlow.material.opacity = 0.72 - state.dawn * 0.2;
+  moonGroup.position.y = moonBaseY - state.dawn * 6.5;
+  moonGroup.visible = moonFade > 0.002;
+  moonMesh.material.opacity = moonFade;
+  moonGlow.material.opacity = (0.72 - state.dawn * 0.2) * moonFade;
+  moonHalo.material.opacity = 0.15 * moonFade;
   sunGroup.visible = state.dawn > 0.005;
   sunGroup.position.y = -1.8 + state.dawn * 4.2;
   sunMesh.material.opacity = state.dawn;
